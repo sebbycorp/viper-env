@@ -1,0 +1,47 @@
+# Bedrock (Claude Haiku 4.5) as a kagent model. Mirrors Vault secret/lab/bedrock, the same
+# source the agentgateway bedrock-proxy uses: BEDROCK_API_KEY (a Bedrock bearer API key),
+# BEDROCK_MODEL_ID and BEDROCK_REGION. If the model in Vault changes, update `model` and
+# `bedrock.region` here by hand.
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: kagent-bedrock
+  namespace: kagent
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: vault-lab
+  target:
+    name: kagent-bedrock
+    creationPolicy: Owner
+    deletionPolicy: Retain
+  data:
+  - secretKey: AWS_BEARER_TOKEN_BEDROCK
+    remoteRef:
+      key: lab/bedrock
+      property: BEDROCK_API_KEY
+---
+apiVersion: api.kagent.dev/v1alpha3
+kind: ModelConfig
+metadata:
+  name: bedrock-claude-haiku-4-5
+  namespace: kagent
+spec:
+  provider: Bedrock
+  model: us.anthropic.claude-haiku-4-5-20251001-v1:0
+  apiKeySecret: kagent-bedrock
+  apiKeySecretKey: AWS_BEARER_TOKEN_BEDROCK
+  stream: true
+  bedrock:
+    region: us-east-2
+---
+# Agents that use this model need this grant in spec.egressPolicyRefs.
+apiVersion: api.kagent.dev/v1alpha3
+kind: EgressPolicy
+metadata:
+  name: allow-bedrock
+  namespace: kagent
+spec:
+  destinations:
+  - origin: https://bedrock-runtime.us-east-2.amazonaws.com
