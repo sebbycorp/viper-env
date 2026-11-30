@@ -1,0 +1,12 @@
+# Cloudflare Tunnel "omni-viper-kagent" (remotely managed, config_src=cloudflare).
+# Publishes the kagent UI as https://kagent.agentpwned.ai. Cloudflare Access app
+# "kagent-omni-viper" allows only @solo.io email addresses (one-time PIN), 24h sessions.
+# The ingress rules (hostname -> service) live in Cloudflare, not here:
+#   kagent.agentpwned.ai -> http://kagent-ui.kagent.svc.cluster.local:8080
+# The tunnel token comes from Vault secret/lab/viper/cloudflared-kagent (TUNNEL_TOKEN).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: cloudflared
+resources:
+  - tunnel-token.yaml
+  - deployment.yaml
