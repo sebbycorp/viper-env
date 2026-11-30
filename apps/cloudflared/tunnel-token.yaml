@@ -1,0 +1,18 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: cloudflared-kagent
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: vault-lab
+  target:
+    name: cloudflared-kagent
+    creationPolicy: Owner
+    deletionPolicy: Retain
+  data:
+  - secretKey: TUNNEL_TOKEN
+    remoteRef:
+      key: lab/viper/cloudflared-kagent
+      property: TUNNEL_TOKEN
