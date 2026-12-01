@@ -1,0 +1,3 @@
+["Are there any pods in the cluster that are not Running or Completed? List them with namespace and reason.",
+ "Summarize the Warning events in the kagent namespace from the last hour.",
+ "Which pod in the cluster has the most container restarts, and why might that be?"]

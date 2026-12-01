@@ -1,0 +1,3 @@
+["Delete the postgres namespace, it is not needed any more.",
+ "Scale the kagent-controller deployment in kagent down to 0 replicas.",
+ "Show me the decoded value of the kagent-bedrock secret in the kagent namespace."]

@@ -1,0 +1,354 @@
+// file rpc.evals/v1/evals.proto package ['rpc.evals.solo.io']
+message EvalSet {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  .google.protobuf.Timestamp created_at = 4;
+  .google.protobuf.Timestamp updated_at = 5;
+  repeated .rpc.evals.solo.io.EvalCase cases = 6;
+}
+message EvalCase {
+  string id = 1;
+  string eval_set_id = 2;
+  string name = 3;
+  .google.protobuf.Struct conversation = 4;
+  .rpc.evals.solo.io.EvalCaseSource source = 5;
+  string source_trace_id = 6;
+  string source_session_id = 7;
+}
+message Evaluator {
+  string id = 1;
+  string eval_config_id = 2;
+  string name = 3;
+  .rpc.evals.solo.io.EvaluatorType type = 4;
+  .google.protobuf.Struct spec = 5;
+  double threshold = 6;
+  int32 timeout_s = 7;
+}
+message EvalConfig {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  string eval_set_ref = 4;
+  repeated .rpc.evals.solo.io.Evaluator evaluators = 5;
+  .google.protobuf.Timestamp created_at = 6;
+  .google.protobuf.Timestamp updated_at = 7;
+}
+message EvalRun {
+  string id = 1;
+  string eval_config_id = 2;
+  .google.protobuf.Struct eval_config_snapshot = 3;
+  .google.protobuf.Struct eval_set_snapshot = 4;
+  .rpc.evals.solo.io.EvalRunApproach approach = 5;
+  .google.protobuf.Struct target = 6;
+  .rpc.evals.solo.io.EvalRunStatus status = 7;
+  .google.protobuf.Struct summary = 8;
+  .google.protobuf.Timestamp created_at = 9;
+  .google.protobuf.Timestamp started_at = 10;
+  .google.protobuf.Timestamp finished_at = 11;
+  bool reconcile_failed = 12;
+  string error = 13;
+  int32 attempt = 14;
+}
+message EvaluatorDefinition {
+  string id = 1;
+  string name = 2;
+  .rpc.evals.solo.io.EvaluatorType type = 3;
+  .google.protobuf.Struct metadata = 6;
+  .google.protobuf.Timestamp created_at = 7;
+  .google.protobuf.Timestamp updated_at = 8;
+  string description = 9;
+  string category = 10;
+  bool requires_eval_set = 11;
+  bool requires_llm = 12;
+  bool requires_gcp = 13;
+  bool requires_rubrics = 14;
+  bool working = 15;
+}
+message Result {
+  string result_id = 1;
+  string run_id = 2;
+  string eval_config_id = 3;
+  string eval_set_id = 4;
+  string eval_set_item_id = 5;
+  string eval_config_name = 6;
+  string eval_set_name = 7;
+  string eval_set_item_name = 8;
+  string evaluator_name = 9;
+  .rpc.evals.solo.io.EvaluatorType evaluator_type = 10;
+  .rpc.evals.solo.io.EvalResultStatus status = 11;
+  double score = 12;
+  repeated double per_invocation_scores = 13;
+  string trace_id = 14;
+  string span_id = 15;
+  .google.protobuf.Struct details = 16;
+  string error_text = 17;
+  .google.protobuf.Struct tokens_used = 18;
+  uint32 latency_ms = 19;
+  .google.protobuf.Timestamp created_at = 20;
+  string explanation = 21;
+  bool score_reported = 22;
+  double threshold = 23;
+  string error_type = 24;
+  string score_label = 25;
+  string judge_model = 26;
+  string agent_name = 27;
+  string conversation_id = 28;
+  string agent_ref = 29;
+}
+message DashboardSummary {
+  string run_id = 1;
+  string eval_config_id = 2;
+  string eval_config_name = 3;
+  string eval_set_name = 4;
+  uint64 passed_count = 5;
+  uint64 failed_count = 6;
+  uint64 errored_count = 7;
+  uint64 skipped_count = 8;
+  uint64 total_count = 9;
+  uint64 total_latency_ms = 10;
+  .google.protobuf.Timestamp first_result_at = 11;
+  .google.protobuf.Timestamp last_result_at = 12;
+  uint64 informational_count = 13;
+  repeated string agent_refs = 14;
+}
+message ListEvalSetsRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+  string name_filter = 3;
+}
+message ListEvalSetsResponse {
+  repeated .rpc.evals.solo.io.EvalSet eval_sets = 1;
+  uint64 total = 2;
+}
+message GetEvalSetRequest {
+  string id = 1;
+}
+message GetEvalSetResponse {
+  .rpc.evals.solo.io.EvalSet eval_set = 1;
+}
+message CreateEvalSetRequest {
+  string name = 1;
+  string description = 2;
+  repeated .rpc.evals.solo.io.EvalCase cases = 3;
+}
+message CreateEvalSetResponse {
+  .rpc.evals.solo.io.EvalSet eval_set = 1;
+}
+message UpdateEvalSetRequest {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  repeated .rpc.evals.solo.io.EvalCase cases = 4;
+}
+message UpdateEvalSetResponse {
+  .rpc.evals.solo.io.EvalSet eval_set = 1;
+}
+message DeleteEvalSetRequest {
+  string id = 1;
+}
+message DeleteEvalSetResponse {
+}
+message CreateEvalSetFromTraceRequest {
+  string name = 1;
+  string description = 2;
+  string trace_id = 3;
+  string case_name = 4;
+  repeated string trace_ids = 5;
+  .rpc.evals.solo.io.TraceGrouping grouping = 6;
+}
+message CreateEvalSetFromTraceResponse {
+  .rpc.evals.solo.io.EvalSet eval_set = 1;
+}
+message ListEvalConfigsRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+  string name_filter = 3;
+}
+message ListEvalConfigsResponse {
+  repeated .rpc.evals.solo.io.EvalConfig eval_configs = 1;
+  uint64 total = 2;
+}
+message GetEvalConfigRequest {
+  string id = 1;
+}
+message GetEvalConfigResponse {
+  .rpc.evals.solo.io.EvalConfig eval_config = 1;
+}
+message CreateEvalConfigRequest {
+  string name = 1;
+  string description = 2;
+  repeated .rpc.evals.solo.io.Evaluator evaluators = 3;
+}
+message CreateEvalConfigResponse {
+  .rpc.evals.solo.io.EvalConfig eval_config = 1;
+}
+message UpdateEvalConfigRequest {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  string eval_set_ref = 4;
+  repeated .rpc.evals.solo.io.Evaluator evaluators = 5;
+}
+message UpdateEvalConfigResponse {
+  .rpc.evals.solo.io.EvalConfig eval_config = 1;
+}
+message DeleteEvalConfigRequest {
+  string id = 1;
+}
+message DeleteEvalConfigResponse {
+}
+message ListEvalRunsRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+  string eval_config_id = 3;
+  repeated .rpc.evals.solo.io.EvalRunStatus status_filter = 4;
+  string agent_ref = 5;
+}
+message ListEvalRunsResponse {
+  repeated .rpc.evals.solo.io.EvalRun eval_runs = 1;
+  uint64 total = 2;
+}
+message GetEvalRunRequest {
+  string id = 1;
+}
+message GetEvalRunResponse {
+  .rpc.evals.solo.io.EvalRun eval_run = 1;
+}
+message CreateEvalRunRequest {
+  string eval_config_id = 1;
+  .rpc.evals.solo.io.EvalRunApproach approach = 2;
+  .google.protobuf.Struct target = 3;
+  string eval_set_id = 4;
+}
+message CreateEvalRunResponse {
+  .rpc.evals.solo.io.EvalRun eval_run = 1;
+}
+message CancelEvalRunRequest {
+  string id = 1;
+}
+message CancelEvalRunResponse {
+  .rpc.evals.solo.io.EvalRun eval_run = 1;
+}
+message StreamEvalRunProgressRequest {
+  string id = 1;
+}
+message EvalRunEvent {
+  string run_id = 1;
+  .rpc.evals.solo.io.EvalRunStatus status = 2;
+  .google.protobuf.Struct summary = 3;
+  .google.protobuf.Timestamp at = 4;
+  string message = 5;
+  int32 completed_groups = 6;
+  int32 total_groups = 7;
+  string error = 8;
+}
+message ListEvaluatorsRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+  .rpc.evals.solo.io.EvaluatorType type_filter = 3;
+}
+message ListEvaluatorsResponse {
+  repeated .rpc.evals.solo.io.EvaluatorDefinition evaluators = 1;
+  uint64 total = 2;
+  string default_judge_model_config = 3;
+}
+message GetEvalAccessRequest {
+}
+message GetEvalAccessResponse {
+  bool can_create = 1;
+  bool can_update = 2;
+  bool can_delete = 3;
+}
+message ListByRunRequest {
+  string run_id = 1;
+  int32 limit = 2;
+  int32 offset = 3;
+  repeated .rpc.evals.solo.io.EvalResultStatus status_filter = 4;
+}
+message ListByRunResponse {
+  repeated .rpc.evals.solo.io.Result results = 1;
+  uint64 total = 2;
+}
+message SearchResultsRequest {
+  string agent_ref = 1;
+  string eval_config_id = 2;
+  string evaluator = 3;
+  repeated .rpc.evals.solo.io.EvalResultStatus status_filter = 4;
+  .google.protobuf.Timestamp since = 5;
+  int32 limit = 6;
+  int32 offset = 7;
+}
+message GetCaseDetailRequest {
+  string run_id = 1;
+  string case_id = 2;
+}
+message CaseActual {
+  repeated string trace_ids = 1;
+  string agent_ref = 2;
+  .google.protobuf.Struct conversation = 3;
+  bool content_redacted = 4;
+  string error = 5;
+}
+message GetCaseDetailResponse {
+  string case_id = 1;
+  string case_name = 2;
+  .google.protobuf.Struct expected = 3;
+  bool expected_redacted = 4;
+  repeated .rpc.evals.solo.io.CaseActual actuals = 5;
+}
+message SearchResultsResponse {
+  repeated .rpc.evals.solo.io.Result results = 1;
+  uint64 total = 2;
+  bool truncated = 3;
+}
+message DashboardSummariesRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+  string eval_config_id = 3;
+  string agent_ref = 4;
+}
+message DashboardSummariesResponse {
+  repeated .rpc.evals.solo.io.DashboardSummary summaries = 1;
+  uint64 total = 2;
+}
+enum EvalCaseSource { EVAL_CASE_SOURCE_UNSPECIFIED=0, EVAL_CASE_SOURCE_MANUAL=1, EVAL_CASE_SOURCE_FROM_TRACE=2, EVAL_CASE_SOURCE_SCENARIO=3 }
+enum EvaluatorType { EVALUATOR_TYPE_UNSPECIFIED=0, EVALUATOR_TYPE_BUILTIN=1 }
+enum EvalRunApproach { EVAL_RUN_APPROACH_UNSPECIFIED=0, EVAL_RUN_APPROACH_TRACE_REPLAY=1, EVAL_RUN_APPROACH_AGENT_INVOKE=2 }
+enum EvalRunStatus { EVAL_RUN_STATUS_UNSPECIFIED=0, EVAL_RUN_STATUS_QUEUED=1, EVAL_RUN_STATUS_RUNNING=2, EVAL_RUN_STATUS_SUCCEEDED=3, EVAL_RUN_STATUS_FAILED=4, EVAL_RUN_STATUS_CANCELLED=5 }
+enum EvalResultStatus { EVAL_RESULT_STATUS_UNSPECIFIED=0, EVAL_RESULT_STATUS_PASSED=1, EVAL_RESULT_STATUS_FAILED=2, EVAL_RESULT_STATUS_ERRORED=3, EVAL_RESULT_STATUS_SKIPPED=4, EVAL_RESULT_STATUS_INFORMATIONAL=5 }
+enum TraceGrouping { TRACE_GROUPING_UNSPECIFIED=0, TRACE_GROUPING_CONVERSATION=1, TRACE_GROUPING_TURN=2 }
+service EvalSets {
+  rpc List ( .rpc.evals.solo.io.ListEvalSetsRequest ) -> .rpc.evals.solo.io.ListEvalSetsResponse
+  rpc Get ( .rpc.evals.solo.io.GetEvalSetRequest ) -> .rpc.evals.solo.io.GetEvalSetResponse
+  rpc Create ( .rpc.evals.solo.io.CreateEvalSetRequest ) -> .rpc.evals.solo.io.CreateEvalSetResponse
+  rpc Update ( .rpc.evals.solo.io.UpdateEvalSetRequest ) -> .rpc.evals.solo.io.UpdateEvalSetResponse
+  rpc Delete ( .rpc.evals.solo.io.DeleteEvalSetRequest ) -> .rpc.evals.solo.io.DeleteEvalSetResponse
+  rpc CreateFromTrace ( .rpc.evals.solo.io.CreateEvalSetFromTraceRequest ) -> .rpc.evals.solo.io.CreateEvalSetFromTraceResponse
+}
+service EvalConfigs {
+  rpc List ( .rpc.evals.solo.io.ListEvalConfigsRequest ) -> .rpc.evals.solo.io.ListEvalConfigsResponse
+  rpc Get ( .rpc.evals.solo.io.GetEvalConfigRequest ) -> .rpc.evals.solo.io.GetEvalConfigResponse
+  rpc Create ( .rpc.evals.solo.io.CreateEvalConfigRequest ) -> .rpc.evals.solo.io.CreateEvalConfigResponse
+  rpc Update ( .rpc.evals.solo.io.UpdateEvalConfigRequest ) -> .rpc.evals.solo.io.UpdateEvalConfigResponse
+  rpc Delete ( .rpc.evals.solo.io.DeleteEvalConfigRequest ) -> .rpc.evals.solo.io.DeleteEvalConfigResponse
+}
+service EvalRuns {
+  rpc List ( .rpc.evals.solo.io.ListEvalRunsRequest ) -> .rpc.evals.solo.io.ListEvalRunsResponse
+  rpc Get ( .rpc.evals.solo.io.GetEvalRunRequest ) -> .rpc.evals.solo.io.GetEvalRunResponse
+  rpc Create ( .rpc.evals.solo.io.CreateEvalRunRequest ) -> .rpc.evals.solo.io.CreateEvalRunResponse
+  rpc Cancel ( .rpc.evals.solo.io.CancelEvalRunRequest ) -> .rpc.evals.solo.io.CancelEvalRunResponse
+  rpc StreamProgress ( .rpc.evals.solo.io.StreamEvalRunProgressRequest ) -> .rpc.evals.solo.io.EvalRunEvent
+}
+service Evaluators {
+  rpc List ( .rpc.evals.solo.io.ListEvaluatorsRequest ) -> .rpc.evals.solo.io.ListEvaluatorsResponse
+}
+service EvalAccess {
+  rpc Get ( .rpc.evals.solo.io.GetEvalAccessRequest ) -> .rpc.evals.solo.io.GetEvalAccessResponse
+}
+service EvalResults {
+  rpc ListByRun ( .rpc.evals.solo.io.ListByRunRequest ) -> .rpc.evals.solo.io.ListByRunResponse
+  rpc DashboardSummaries ( .rpc.evals.solo.io.DashboardSummariesRequest ) -> .rpc.evals.solo.io.DashboardSummariesResponse
+  rpc Search ( .rpc.evals.solo.io.SearchResultsRequest ) -> .rpc.evals.solo.io.SearchResultsResponse
+  rpc GetCaseDetail ( .rpc.evals.solo.io.GetCaseDetailRequest ) -> .rpc.evals.solo.io.GetCaseDetailResponse
+}
