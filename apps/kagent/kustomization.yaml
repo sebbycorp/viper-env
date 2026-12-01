@@ -13,6 +13,7 @@ resources:
   - agent-k8s-assistant-priority.yaml
   - modelconfig-codex.yaml
   - modelconfig-bedrock.yaml
+  - agent-k8s-assistant-bedrock.yaml
   - workerpool-coding.yaml
   - harness-coding.yaml
   - agent-codex-coder.yaml

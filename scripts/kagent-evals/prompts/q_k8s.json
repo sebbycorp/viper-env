@@ -1,0 +1,3 @@
+["How many nodes are in this cluster and what is the node name?",
+ "Which namespace is the postgres-0 pod in, and is it running?",
+ "What version of the kagent controller image is running in the kagent namespace?"]
