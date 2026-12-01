@@ -238,7 +238,7 @@ atelet, WorkerPool image, CRDs, substrate, kagent).
 | --- | --- |
 | Charts | `oci://us-docker.pkg.dev/solo-public/enterprise-substrate-helm` 1.1.0-alpha1-7354c972 |
 | Worker image | `us-docker.pkg.dev/solo-public/substrate-enterprise/ateworker-gvisor:v1.1.0-alpha1-7354c972` (renamed from `ateom-gvisor` in 0.6) |
-| WorkerPools | `kagent-default` (chart), `kagent-high`, `kagent-coding` (Argo) in namespace `kagent` |
+| WorkerPools | `kagent-default` (chart), `kagent-high`, `kagent-medium`, `kagent-coding` (Argo) in namespace `kagent` |
 | ate-api | `dns:///api.ate-system.svc:443` |
 
 The old from-source install (`hack/install-ate.sh`, ko images on the
@@ -258,12 +258,15 @@ one WorkerPool, so a "tier" is a Harness + its own WorkerPool. Manifests:
 | Tier | Harness | WorkerPool | Workers | PriorityClass | Agents |
 | --- | --- | --- | --- | --- | --- |
 | High | `high` | `kagent-high` | 2 (reserved) | `substrate-high` (100000, `preemptionPolicy: Never`) | `k8s-assistant-priority` |
+| Medium | `medium` | `kagent-medium` | 2 (reserved) | `substrate-medium` (50000, `preemptionPolicy: Never`) | none yet |
 | Low | `default` | `kagent-default` (chart `substrateWorkerPool.replicas`) | 3 | none | `k8s-assistant`, `fortigate` |
 | Coding | `coding` (Codex runtime) | `kagent-coding` | 3 | none | `codex-coder` (ModelConfig `codex-gpt-5-4`) |
 
 To move an agent to another tier, change `spec.harnessRef` on its Agent.
 Worker pods request no CPU, so the extra pools fit on the CPU-bound node;
 the PriorityClass only decides eviction order and never preempts other pods.
+Under node pressure low-tier workers (no PriorityClass) are evicted first,
+then medium, then high.
 
 Harnesses set no `workload.image`. Since 2026.11.x the release ships its own
 runtime images (`golang-adk`, `codex-harness`, `claude-harness` in

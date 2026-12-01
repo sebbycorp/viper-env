@@ -8,3 +8,14 @@ value: 100000
 globalDefault: false
 preemptionPolicy: Never
 description: Agent Substrate high-priority worker pool (kagent-high)
+---
+# Medium tier: evicted after low-tier (kagent-default, no PriorityClass) workers
+# and before high. Same preemptionPolicy Never.
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: substrate-medium
+value: 50000
+globalDefault: false
+preemptionPolicy: Never
+description: Agent Substrate medium-priority worker pool (kagent-medium)

@@ -1,0 +1,18 @@
+# Medium tier: kagent native runtime on the reserved kagent-medium pool.
+# Mirrors the default Harness apart from pool/snapshots.
+# Runtime image: the release built-in (controller config.harnessImages), so no workload.image here.
+apiVersion: api.kagent.dev/v1alpha3
+kind: Harness
+metadata:
+  name: medium
+  namespace: kagent
+  labels:
+    app.kubernetes.io/name: medium-harness
+    app.kubernetes.io/part-of: viper-env
+spec:
+  kagent: {}
+  substrate:
+    snapshotPolicy:
+      location: s3://ate-snapshots/kagent/medium
+    workerPoolRef:
+      name: kagent-medium
