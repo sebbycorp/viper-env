@@ -20,8 +20,8 @@ apps/ (root Application omni-viper-root)
 
 | Component | Chart (`us-docker.pkg.dev/solo-public/...`) | Version | Release → namespace | Values |
 | --- | --- | --- | --- | --- |
-| agentgateway CRDs | `enterprise-agentgateway/charts/enterprise-agentgateway-crds` | v2026.11.1-patch.0 | `enterprise-agentgateway-crds` → `agentgateway-system` | — |
-| agentgateway control plane | `enterprise-agentgateway/charts/enterprise-agentgateway` | v2026.11.1-patch.0 | `enterprise-agentgateway` → `agentgateway-system` | [enterprise-agentgateway.yaml](../values/enterprise-agentgateway.yaml) |
+| agentgateway CRDs | `enterprise-agentgateway/charts/enterprise-agentgateway-crds` | v2026.12.0 | `enterprise-agentgateway-crds` → `agentgateway-system` | — |
+| agentgateway control plane | `enterprise-agentgateway/charts/enterprise-agentgateway` | v2026.12.0 | `enterprise-agentgateway` → `agentgateway-system` | [enterprise-agentgateway.yaml](../values/enterprise-agentgateway.yaml) |
 | Solo Enterprise UI | `solo-enterprise-helm/charts/management` | 0.5.18 | `management` → `agentgateway-system` | [management.yaml](../values/management.yaml) |
 | kagent CRDs | `kagent-enterprise-helm/charts/kagent-enterprise-crds` | 2026.11.2 | `kagent-crds` → `kagent` | — |
 | kagent | `kagent-enterprise-helm/charts/kagent-enterprise` | 2026.11.2 | `kagent` → `kagent` | [kagent-enterprise.yaml](../values/kagent-enterprise.yaml) |
@@ -51,13 +51,37 @@ renders the same. The Solo Enterprise UI moved from 0.5.9 to 0.5.18 on
 the k8sobjects collector now watches `agentgatewaymodels` and `listenersets`
 instead of core `Endpoints`. No values changed.
 
+v2026.12.0 (2026-12-02) adds the `EnterpriseAgentgatewayModel` CRD (the
+controller Role gains `enterpriseagentgatewaymodels`), and the CRD chart now
+renders all CRDs from compact JSON so the Helm release Secret stays small;
+`installRBACPolicyCRD: false` still skips the RBACPolicy CRD that management
+owns. The control plane chart adds `extensionDeployer.enabled` (default `true`,
+same runtime-deployed extensions as before) with opt-in Helm-installed
+`extAuth`/`rateLimiter`/`extCache`/`waf`, a `database.url` Postgres Secret
+reference, and `budgets.backend` (default `rls`, now deprecated and slated for
+removal in the next release; `postgres` needs `database.url` and resets budget
+usage). The controller pod gets the restricted security context
+(`runAsNonRoot`, `seccompProfile: RuntimeDefault`). Breaking changes in the
+release (STS scope narrowing, JWT email as the default `user` attribute,
+`PreRouting` rejected with `entRateLimit` or Service targets) touch nothing
+configured here. No values changed.
+
+Solo Enterprise UI features (`products.agentgateway.features` in
+[management.yaml](../values/management.yaml)): management 0.5.18 has two flags,
+both on. `cost-management` shows Cost Management, Budgets, Dimensions and
+Virtual Keys, and grants the UI cluster-wide `get/list/watch` on Secrets
+(virtual-key metadata). `cost-management-writes` lets the UI create budgets,
+dimensions and virtual keys, adding `create/update/patch/delete` on Secrets;
+the TD demo (`demos/td-traffic`) uses those pages, so writes stay on. Cost data
+comes from the bundled ClickHouse that management already runs.
+
 Equivalent to the upstream install:
 
 ```bash
-helm upgrade -i -n agentgateway-system --version v2026.11.1-patch.0 enterprise-agentgateway-crds \
+helm upgrade -i -n agentgateway-system --version v2026.12.0 enterprise-agentgateway-crds \
   oci://us-docker.pkg.dev/solo-public/enterprise-agentgateway/charts/enterprise-agentgateway-crds \
   --set installRBACPolicyCRD=false
-helm upgrade -i -n agentgateway-system --version v2026.11.1-patch.0 enterprise-agentgateway \
+helm upgrade -i -n agentgateway-system --version v2026.12.0 enterprise-agentgateway \
   oci://us-docker.pkg.dev/solo-public/enterprise-agentgateway/charts/enterprise-agentgateway \
   --set-string licensing.licenseKey=$AGENTGATEWAY_LICENSE_KEY
 ```

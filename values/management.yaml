@@ -14,6 +14,10 @@ products:
   agentgateway:
     enabled: true
     namespace: agentgateway-system
+    # Every agentgateway UI flag in chart 0.5.18. cost-management grants the UI
+    # cluster-wide read on Secrets (virtual-key metadata); -writes adds
+    # create/update/patch/delete so the UI can mint budgets and virtual keys
+    # (used by demos/td-traffic). Both read the bundled ClickHouse.
     features:
       cost-management: true
       cost-management-writes: true
