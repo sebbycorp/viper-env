@@ -16,7 +16,7 @@ spec:
   sources:
     - repoURL: us-docker.pkg.dev/solo-public/enterprise-substrate-helm
       chart: substrate
-      targetRevision: 1.1.0-alpha1-7354c972
+      targetRevision: 1.1.0-alpha2-c5e788ef
       helm:
         releaseName: substrate
         valueFiles:

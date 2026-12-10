@@ -23,9 +23,17 @@ apps/ (root Application omni-viper-root)
 | agentgateway CRDs | `enterprise-agentgateway/charts/enterprise-agentgateway-crds` | v2026.12.0 | `enterprise-agentgateway-crds` → `agentgateway-system` | — |
 | agentgateway control plane | `enterprise-agentgateway/charts/enterprise-agentgateway` | v2026.12.0 | `enterprise-agentgateway` → `agentgateway-system` | [enterprise-agentgateway.yaml](../values/enterprise-agentgateway.yaml) |
 | Solo Enterprise UI | `solo-enterprise-helm/charts/management` | 0.5.18 | `management` → `agentgateway-system` | [management.yaml](../values/management.yaml) |
-| kagent CRDs | `kagent-enterprise-helm/charts/kagent-enterprise-crds` | 2026.11.2 | `kagent-crds` → `kagent` | — |
-| kagent | `kagent-enterprise-helm/charts/kagent-enterprise` | 2026.11.2 | `kagent` → `kagent` | [kagent-enterprise.yaml](../values/kagent-enterprise.yaml) |
-| Substrate CRDs / podcert / core | `enterprise-substrate-helm/substrate{-crds,-podcert,}` | 1.1.0-alpha1-7354c972 | `substrate*` → `ate-system` / `podcertificate-controller-system` | [substrate.yaml](../values/substrate.yaml) |
+| kagent CRDs | `kagent-enterprise-helm/charts/kagent-enterprise-crds` | 2026.12.0 | `kagent-crds` → `kagent` | — |
+| kagent | `kagent-enterprise-helm/charts/kagent-enterprise` | 2026.12.0 | `kagent` → `kagent` | [kagent-enterprise.yaml](../values/kagent-enterprise.yaml) |
+| Substrate CRDs / podcert / core | `enterprise-substrate-helm/substrate{-crds,-podcert,}` | 1.1.0-alpha2-c5e788ef | `substrate*` → `ate-system` / `podcertificate-controller-system` | [substrate.yaml](../values/substrate.yaml) |
+
+kagent 2026.12.0 (2026-12-08) stays on `api.kagent.dev/v1alpha3` and moves
+Agent Substrate to 1.1.0-alpha2-c5e788ef. The only values change is the gVisor
+worker image. The in-place upgrade keeps Postgres data. See the upgrade note
+in [kagent-substrate.md](kagent-substrate.md). Sync Application `kagent` by
+hand after merge so the high, medium, and coding WorkerPools pick up the new
+image. Kubernetes 1.36 on this cluster keeps native pod certificates
+(`certificates.k8s.io/v1beta1`); do not flip `usePodCertificateAPI`.
 
 Each `releaseName` matches the Helm release that was installed by hand, so
 Argo CD renders the same object names and label selectors and takes the live

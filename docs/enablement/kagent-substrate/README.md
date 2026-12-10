@@ -2,8 +2,8 @@
 
 A quick (about 5–7 minute) live demo, plus the reference snippets behind it. Everything here
 was run on **omni-viper** on 2026-11-03 against kagent Enterprise 1.0.0-alpha12 and
-Agent Substrate 0.6. The cluster is now on kagent Enterprise **2026.11.2** and Agent Substrate
-Enterprise **1.1.0-alpha1-7354c972** (API `api.kagent.dev/v1alpha3`, `ate.dev/v1`). The manifests and
+Agent Substrate 0.6. The cluster desired state is now kagent Enterprise **2026.12.0** and Agent Substrate
+Enterprise **1.1.0-alpha2-c5e788ef** (API `api.kagent.dev/v1alpha3`, `ate.dev/v1`). The manifests and
 snippets were updated for that on 2026-11-24 and pass a server-side dry run, but the live demo
 has not been re-run end to end since the upgrade, so the timings below are from the first run.
 
@@ -265,7 +265,7 @@ spec:
   replicas: 2                       # >=2 so a new revision can prepare while the old one serves
   sandboxClasses:                   # names are immutable once set
   - {name: gvisor, configRef: {name: gvisor-default}}       # or microvm
-  workerImage: us-docker.pkg.dev/solo-public/substrate-enterprise/ateworker-gvisor:v1.1.0-alpha1-7354c972
+  workerImage: us-docker.pkg.dev/solo-public/substrate-enterprise/ateworker-gvisor:v1.1.0-alpha2-c5e788ef
   template:
     serviceAccountName: kagent-default
     # priorityClassName: substrate-high   # see the "high" tier

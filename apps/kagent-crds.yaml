@@ -1,4 +1,4 @@
-# kagent Enterprise CRDs (api.kagent.dev/v1alpha3).
+# kagent Enterprise CRDs (api.kagent.dev/v1alpha3). Chart 2026.12.0.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -15,7 +15,7 @@ spec:
   sources:
     - repoURL: us-docker.pkg.dev/solo-public/kagent-enterprise-helm/charts
       chart: kagent-enterprise-crds
-      targetRevision: 2026.11.2
+      targetRevision: 2026.12.0
       helm:
         releaseName: kagent-crds
   destination:
