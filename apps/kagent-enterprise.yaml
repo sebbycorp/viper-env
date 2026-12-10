@@ -15,7 +15,7 @@ spec:
   sources:
     - repoURL: us-docker.pkg.dev/solo-public/kagent-enterprise-helm/charts
       chart: kagent-enterprise
-      targetRevision: 2026.11.2
+      targetRevision: 2026.12.0
       helm:
         releaseName: kagent
         valueFiles:

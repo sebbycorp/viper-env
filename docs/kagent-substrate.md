@@ -15,8 +15,8 @@ manifest originals ([fortigate-agent-omni.md](fortigate-agent-omni.md)).
 | Node | `talos-cyv-ekb` @ `172.16.10.59` (moved from `172.16.10.178` on 2026-11-02) |
 | Versions | Talos **v1.13.10**, Kubernetes **v1.36.4** (upgrade 2026-09-16) |
 | Feature gates | `PodCertificateRequest` + `ClusterTrustBundle` (required for Agent Substrate) |
-| kagent | Solo Enterprise for kagent **2026.11.2** (2026-11-23, fresh DB schemas; was 1.0.0-alpha12, alpha10, alpha3) |
-| Agent Substrate | Substrate Enterprise **1.1.0-alpha1-7354c972** (Argo CD Application `substrate`, reinstalled 2026-11-23; was 0.6.0-b15382d4) |
+| kagent | Solo Enterprise for kagent **2026.12.0** (2026-12-08; in-place from 2026.11.2, which was a fresh schema on 2026-11-23) |
+| Agent Substrate | Substrate Enterprise **1.1.0-alpha2-c5e788ef** (paired with kagent 2026.12.0; was 1.1.0-alpha1-7354c972) |
 | Argo CD | https://172.16.10.59:30443 and :30080 |
 | kagent UI (HTTPS, preferred) | https://viper.maniak.lab:30501/ |
 | kagent UI (HTTP, fallback) | http://172.16.10.59:30500 |
@@ -230,14 +230,65 @@ Values that changed (`kagent install` 2026.11.2 sets the same):
 Left for later: atelet still ships inside the `substrate` release
 (`atelet.enabled`, deprecated). New installs use the separate
 `substrate-atelet` chart, which the documented upgrade order needs (podcert,
-atelet, WorkerPool image, CRDs, substrate, kagent).
+atelet, WorkerPool image, CRDs, substrate, kagent). The 1.1.0-alpha2 chart
+still defaults `atelet.enabled` to true, so this upgrade does not split it out.
+
+### Upgrading kagent and Substrate (2026.11.2 / 1.1.0-alpha1 → 2026.12.0 / 1.1.0-alpha2, 2026-12-10)
+
+kagent **2026.12.0** (published 2026-12-08) is built on upstream kagent
+1.1.0-alpha1 plus 4 commits and pins Agent Substrate
+**1.1.0-alpha2-c5e788ef**. From 2026.11.x the in-place upgrade keeps Postgres
+data. The controller applies schema migrations on startup
+(`config.database.skipMigrations` is false here). This is not a schema wipe.
+
+No Helm values changed except the gVisor worker image, now
+`ateworker-gvisor:v1.1.0-alpha2-c5e788ef` on `kagent-default` and on
+`kagent-high`, `kagent-medium`, and `kagent-coding`. `helm template` of
+`values/kagent-enterprise.yaml` and `values/substrate.yaml` against the new
+charts succeeds. APIs stay `api.kagent.dev/v1alpha3` and `ate.dev/v1`.
+
+omni-viper is Kubernetes 1.36.4 with the `PodCertificateRequest` and
+`ClusterTrustBundle` feature gates. The alpha2 substrate chart still requires
+`certificates.k8s.io/v1beta1`. Keep `usePodCertificateAPI: true`. Do not switch
+this cluster to certificate compatibility mode for this bump.
+
+Before merging, back up the `kagent` and `substrate` Postgres databases. A
+downgrade needs that backup. The 2026.12.0 changelog does not move the bundled
+ClickHouse line.
+
+Argo CD auto-sync rolls `kagent-crds`, `kagent-enterprise`, `substrate-crds`,
+`substrate-podcert`, and `substrate` together. Application `kagent` (Harnesses
+and the high, medium, and coding WorkerPools) has no auto-sync. After the
+merge, sync `kagent` so those pools leave `v1.1.0-alpha1-7354c972`. A
+WorkerPool left on the previous image cannot start or restore Actors once the
+substrate control plane is newer.
+
+The upstream guide upgrades a separate `substrate-atelet` release and the
+worker image before the substrate control plane. Atelet still ships inside
+`substrate` here, so one sync rolls atelet and ate-api together. Afterward
+check `kubectl -n ate-system rollout status daemonset/atelet`,
+`kubectl -n kagent rollout status deployment/kagent-controller`, and
+`kubectl get workerpools,agents -n kagent`.
+
+Not turned on by this install: Agent Builder, `enterprise.rbac` CEL claim
+mapping, and `enterprise.database.clickhouse.skipMigrations`. Session runtimes
+suspend after 5 minutes without work (`config.runtimeDefaults.idleTimeout`,
+default 300s) and may drain an in-flight turn for up to 20 minutes.
+agentevals 0.16.2 is generally available; `agentevals.enabled` stays true.
+The default model is still Spark Qwen (`qwen3.8-flash-next` via
+`dgx-spark.kagent.svc:8000`).
+
+The 2026-12-10 automation could not open a TCP connection to the lab LAN
+(`172.16.10.173:8000`, `172.16.10.59:30500`), so it did not confirm that DGX
+Spark or the cluster was up. From the lab, `curl -s http://172.16.10.173:8000/v1/models`
+should list `qwen3.8-flash-next`.
 
 ## Agent Substrate
 
 | Preference | Value |
 | --- | --- |
-| Charts | `oci://us-docker.pkg.dev/solo-public/enterprise-substrate-helm` 1.1.0-alpha1-7354c972 |
-| Worker image | `us-docker.pkg.dev/solo-public/substrate-enterprise/ateworker-gvisor:v1.1.0-alpha1-7354c972` (renamed from `ateom-gvisor` in 0.6) |
+| Charts | `oci://us-docker.pkg.dev/solo-public/enterprise-substrate-helm` 1.1.0-alpha2-c5e788ef |
+| Worker image | `us-docker.pkg.dev/solo-public/substrate-enterprise/ateworker-gvisor:v1.1.0-alpha2-c5e788ef` (renamed from `ateom-gvisor` in 0.6) |
 | WorkerPools | `kagent-default` (chart), `kagent-high`, `kagent-medium`, `kagent-coding` (Argo) in namespace `kagent` |
 | ate-api | `dns:///api.ate-system.svc:443` |
 
