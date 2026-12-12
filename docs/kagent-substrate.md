@@ -275,8 +275,9 @@ mapping, and `enterprise.database.clickhouse.skipMigrations`. Session runtimes
 suspend after 5 minutes without work (`config.runtimeDefaults.idleTimeout`,
 default 300s) and may drain an in-flight turn for up to 20 minutes.
 agentevals 0.16.2 is generally available; `agentevals.enabled` stays true.
-The default model is still Spark Qwen (`qwen3.8-flash-next` via
-`dgx-spark.kagent.svc:8000`).
+That upgrade left the default on Spark Qwen. The chart default is now
+OpenAI `gpt-5.4` via the agentgateway (`apiFormat: responses`). Spark Qwen
+(`qwen3.8-flash-next` via `dgx-spark.kagent.svc:8000`) remains available.
 
 The 2026-12-10 automation could not open a TCP connection to the lab LAN
 (`172.16.10.173:8000`, `172.16.10.59:30500`), so it did not confirm that DGX
@@ -327,14 +328,19 @@ controller. Codex speaks the OpenAI
 Responses API, so ModelConfig `codex-gpt-5-4` uses `apiFormat: responses`
 and calls the in-cluster agentgateway over HTTP (`/openai/v1`). The
 `/openai` backend has `policies.ai.routes` so `/v1/responses` isn't parsed
-as Chat Completions.
+as Chat Completions. `default-model-config` uses that same URL and
+`apiFormat: responses` for `gpt-5.4`.
 
 ## Models (kagent)
 
 | ModelConfig | Provider | Notes |
 | --- | --- | --- |
-| `default-model-config` | OpenAI-compatible (chart `providers.openAI`) | Spark: Service `kagent/dgx-spark` → `http://172.16.10.173:8000/v1`, served model `qwen3.8-flash-next` = `Mia-AiLab/Qwen3.8-Flash-Next-NVFP4` (DGX Spark) |
-| `codex-gpt-5-4` | OpenAI `gpt-5.4` via agentgateway | Gateway injects the real OpenAI key (Vault `secret/lab/oss-gateways/openai` or `secret/lab/openai`) |
+| `default-model-config` | OpenAI `gpt-5.4` (chart `providers.openAI`) | agentgateway `http://agentgateway-proxy.agentgateway-system.svc.cluster.local:8080/openai/v1`, `apiFormat: responses`. Gateway injects the real key from `openai-secret`; placeholder Secret `kagent-spark-openai` |
+| `codex-gpt-5-4` | OpenAI `gpt-5.4` via agentgateway | Same gateway path. Gateway injects the real OpenAI key (Vault `secret/lab/oss-gateways/openai` or `secret/lab/openai`) |
+
+Spark Qwen remains available on Service `kagent/dgx-spark`
+(`http://172.16.10.173:8000/v1`, served model `qwen3.8-flash-next` =
+`Mia-AiLab/Qwen3.8-Flash-Next-NVFP4`) and the agentgateway `/spark` route.
 
 Wire keys with ExternalSecret → Kubernetes Secret. Do not paste key
 values into this repo. Example Vault *path* (not a value):

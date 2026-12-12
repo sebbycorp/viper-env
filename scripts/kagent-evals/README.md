@@ -27,7 +27,7 @@ API descriptor decoded from the UI bundle.
 - Only TRACE_REPLAY runs work; AGENT_INVOKE returns "only trace_replay is supported".
 - Informational evaluators (`*_count_v1`, `token_usage_v1`, `invocation_duration_v1`) must have no threshold.
 - CreateEvalConfig has no eval set field; set it with Update, which replaces the evaluator list.
-- LLM-judged evaluators use `default-model-config` (Spark Qwen); concurrent runs queue behind it.
+- LLM-judged evaluators use `default-model-config` (gpt-5.4 via the OpenAI gateway); concurrent runs queue behind it.
 
 ## Eval sets created 2026-11-30
 

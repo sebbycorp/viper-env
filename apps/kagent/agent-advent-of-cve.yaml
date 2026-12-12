@@ -7,7 +7,7 @@
 #     debrief are AES-GCM sealed under the previous part's answer. The server checks a submitted
 #     answer the same way the browser does and unseals the next stage. It never prints an answer,
 #     and it allows at most 3 wrong attempts per part, so the agent has to reason, not enumerate.
-#   advent-of-cve-solver (Agent, default tier, spark-qwen)
+#   advent-of-cve-solver (Agent, default tier, gpt-5.4)
 #     Tools: the aoc_* tools, plus github-mcp file tools for publishing.
 #     Egress: GitHub MCP, plus NVD / SUSE / MITRE CWE for reference lookups.
 #

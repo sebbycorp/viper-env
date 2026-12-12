@@ -73,17 +73,20 @@ substrateWorkerPool:
   replicas: 3
   sandboxClass: gvisor
   workerImage: us-docker.pkg.dev/solo-public/substrate-enterprise/ateworker-gvisor:v1.1.0-alpha2-c5e788ef
-# --- Default model: Spark Qwen (DGX Spark 172.16.10.173 via Service kagent/dgx-spark) ---
+# --- Default model: OpenAI gpt-5.4 via the in-cluster agentgateway ---
+# The gateway injects the real OpenAI key from openai-secret, so the API
+# key here is the same placeholder Spark uses. Spark Qwen stays on
+# Service kagent/dgx-spark (qwen3.8-flash-next).
 providers:
   default: openAI
   openAI:
     provider: OpenAI
-    model: qwen3.8-flash-next
+    model: gpt-5.4
     apiKeySecretRef: kagent-spark-openai
     apiKeySecretKey: OPENAI_API_KEY
     config:
-      apiFormat: chatCompletions
-      baseUrl: http://dgx-spark.kagent.svc.cluster.local:8000/v1
+      apiFormat: responses
+      baseUrl: http://agentgateway-proxy.agentgateway-system.svc.cluster.local:8080/openai/v1
 kagent-tools:
   enabled: true
 grafana-mcp:
@@ -118,7 +121,7 @@ ui:
       targetPort: 8080
 # --- Agent evals (agentevals subchart; Evaluations pages + APIs in the kagent UI) ---
 # Needs global.telemetry.backend=clickhouse (chart default). Experimental upstream.
-# Judge = Spark Qwen via default-model-config; agentevals may read only the Secrets listed.
+# Judge = gpt-5.4 via default-model-config; agentevals may read only the Secrets listed.
 agentevals:
   enabled: true
   judge:
