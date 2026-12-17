@@ -106,7 +106,7 @@ kagent and Substrate in lockstep, and check the harness runtime pairing in
 
 | Surface | URL | Defined in |
 | --- | --- | --- |
-| agentgateway proxy | `http://172.16.10.59:30800` (`/openai`, `/spark`, `/mcp/fortigate`, …) | `apps/agentgateway-system/gateway.yaml` |
+| agentgateway proxy | `http://172.16.10.59:30800` (`/openai`, `/spark`, `/llm`, `/mcp/fortigate`, …) | `apps/agentgateway-system/gateway.yaml` |
 | Bedrock proxy | `http://172.16.10.59:30801` | `apps/agentgateway-system/bedrock-gateway.yaml` |
 | Solo Enterprise UI | `http://172.16.10.59:30400` | `apps/agentgateway-system/ui-nodeport.yaml` |
 | kagent UI | `http://172.16.10.59:30500` (HTTPS `:30501` via nginx `kagent-ui-tls`, not in git) | `apps/kagent/ui-nodeport.yaml` |
@@ -114,6 +114,16 @@ kagent and Substrate in lockstep, and check the harness runtime pairing in
 
 Neither chart can pin a nodePort, so the chart Services are `ClusterIP` and
 separate NodePort Services hold the fixed ports.
+
+The Solo UI Models page lists `agentgateway.dev/v1alpha1` `AgentgatewayModel`
+(`agentgatewaymodels`). The k8sobjects collector stores those objects, and
+`ListAgentgatewayModels` reads them back. `AgentgatewayBackend` routes do not
+appear there. The lab models (gpt-4.1, o3, gpt-5.4, gpt-5.5, gpt-4o-mini,
+qwen3.8-flash-next, Bedrock Haiku) are `AgentgatewayModel` resources on
+`HTTPRoute` `llm-models` (`/llm`), in
+[agentgateway-models.yaml](../apps/agentgateway-system/agentgateway-models.yaml).
+Clients call `http://172.16.10.59:30800/llm/v1` and name the model in the body.
+The existing backend routes stay in place.
 
 ## Secrets
 
