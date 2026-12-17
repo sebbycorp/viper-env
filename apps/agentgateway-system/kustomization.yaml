@@ -9,6 +9,7 @@ resources:
   - spark-costs.yaml
   - openai-llm.yaml
   - openai-models.yaml
+  - agentgateway-models.yaml
   - bedrock-gateway.yaml
   - bedrock-models.yaml
   - ui-nodeport.yaml
