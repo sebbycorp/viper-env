@@ -20,7 +20,7 @@ call('EvalConfigs','Update', L(1,out['cfg1'])+L(2,'fortiguard-run-health')+L(4,o
 # ---- Example 2: golden answers for k8s-assistant (agent invoke)
 cases=[case('counts nodes','How many nodes are in this cluster and what is the node name?','There is 1 node, talos-cyv-ekb, and it is Ready.'),
        case('finds postgres','Which namespace is the postgres-0 pod in, and is it running?','postgres-0 is in the postgres namespace and it is Running.'),
-       case('reads kagent version','What version of the kagent controller image is running in the kagent namespace?','The kagent controller runs kagent-enterprise-controller version 2026.11.2.')]
+       case('reads kagent version','What version of the kagent controller image is running in the kagent namespace?','The kagent controller runs kagent-enterprise-controller version 2026.12.2.')]
 r=call('EvalSets','Create', L(1,'k8s-assistant-golden')+L(2,'Hand-written questions about omni-viper with checked answers (2026-11-30). Re-run after model or prompt changes.')+b''.join(L(3,c) for c in cases))
 out['set2']=get_id(r)
 r=call('EvalConfigs','Create', L(1,'k8s-assistant-correctness')+L(2,'Asks k8s-assistant the golden questions live and has the judge compare each answer to the expected one; also tracks tool calls and latency.')

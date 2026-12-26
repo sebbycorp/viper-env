@@ -72,7 +72,7 @@ substrateWorkerPool:
   name: kagent-default
   replicas: 3
   sandboxClass: gvisor
-  workerImage: us-docker.pkg.dev/solo-public/substrate-enterprise/ateworker-gvisor:v1.1.0-alpha2-c5e788ef
+  workerImage: us-docker.pkg.dev/solo-public/substrate-enterprise/ateworker-gvisor:1.1.0
 # --- Default model: OpenAI gpt-5.4 via the in-cluster agentgateway ---
 # The gateway injects the real OpenAI key from openai-secret, so the API
 # key here is the same placeholder Spark uses. Spark Qwen stays on

@@ -15,8 +15,8 @@ manifest originals ([fortigate-agent-omni.md](fortigate-agent-omni.md)).
 | Node | `talos-cyv-ekb` @ `172.16.10.59` (moved from `172.16.10.178` on 2026-11-02) |
 | Versions | Talos **v1.13.10**, Kubernetes **v1.36.4** (upgrade 2026-09-16) |
 | Feature gates | `PodCertificateRequest` + `ClusterTrustBundle` (required for Agent Substrate) |
-| kagent | Solo Enterprise for kagent **2026.12.0** (2026-12-08; in-place from 2026.11.2, which was a fresh schema on 2026-11-23) |
-| Agent Substrate | Substrate Enterprise **1.1.0-alpha2-c5e788ef** (paired with kagent 2026.12.0; was 1.1.0-alpha1-7354c972) |
+| kagent | Solo Enterprise for kagent **2026.12.2** (2026-12-24; in-place from 2026.12.0) |
+| Agent Substrate | Substrate Enterprise **1.1.0** (paired with kagent 2026.12.2; was 1.1.0-alpha2-c5e788ef) |
 | Argo CD | https://172.16.10.59:30443 and :30080 |
 | kagent UI (HTTPS, preferred) | https://viper.maniak.lab:30501/ |
 | kagent UI (HTTP, fallback) | http://172.16.10.59:30500 |
@@ -284,12 +284,68 @@ The 2026-12-10 automation could not open a TCP connection to the lab LAN
 Spark or the cluster was up. From the lab, `curl -s http://172.16.10.173:8000/v1/models`
 should list `qwen3.8-flash-next`.
 
+### Upgrading kagent and Substrate (2026.12.0 / 1.1.0-alpha2 → 2026.12.2 / 1.1.0, 2026-12-26)
+
+Latest Solo Enterprise for kagent is **v2026.12.2** (published 2026-12-24).
+It is a patch on the 2026.12 line, so the documented path is to go from
+2026.12.0 to 2026.12.2 without stopping on 2026.12.1. 2026.12.2 is built on
+upstream kagent 1.1.0 plus 22 commits and pins Agent Substrate **1.1.0**.
+The in-place upgrade keeps Postgres data. The controller applies schema
+migrations on startup (`config.database.skipMigrations` is false here).
+Core migrations 000006 and 000007 are forward-only; a downgrade needs the
+Postgres backup, not `kagent db migrate down`.
+
+Helm values stay the same except the gVisor worker image, now
+`ateworker-gvisor:1.1.0` (no `v` prefix) on `kagent-default` and on
+`kagent-high`, `kagent-medium`, and `kagent-coding`. `helm template` of
+`values/kagent-enterprise.yaml` and `values/substrate.yaml` against the new
+charts succeeds. APIs stay `api.kagent.dev/v1alpha3` and `ate.dev/v1`.
+2026.12.2 adds the `EnterpriseEgressPolicy` CRD.
+
+omni-viper is Kubernetes 1.36.4 with the `PodCertificateRequest` and
+`ClusterTrustBundle` feature gates. The 1.1.0 substrate chart still requires
+`certificates.k8s.io/v1beta1`. Keep `usePodCertificateAPI: true`. Do not
+switch this cluster to certificate compatibility mode for this bump. Current
+Solo docs list native mode as Kubernetes 1.37+ (`certificates.k8s.io/v1`);
+this lab stays on the 1.36 feature-gate path the chart still documents.
+
+This install uses the bundled autoauth identity provider, not an external
+OIDC issuer, so the 2026.12.2 OIDC TLS-verify default and JWKS checks do not
+change sign-in here. The bundled ClickHouse moves to 26.8.71-alpine (same
+26.8 line). ClickHouse data is an `emptyDir` unless a persistent volume is
+added; this repo does not enable one. Request spans now carry
+`a2a.method.name` in place of `a2a.method`. A custom OpenAI `baseUrl` no
+longer allows egress to the public OpenAI host; agents here already call the
+in-cluster agentgateway.
+
+Argo CD auto-sync rolls `kagent-crds`, `kagent-enterprise`, `substrate-crds`,
+`substrate-podcert`, and `substrate` together. ApplicationSet
+`omni-viper-apps` also enables automated sync for Application `kagent`
+(Harnesses and the high, medium, and coding WorkerPools). After the merge,
+confirm those pools leave `v1.1.0-alpha2-c5e788ef`. If auto-sync on `kagent`
+is paused on the live Application, sync it by hand.
+
+The upstream guide upgrades a separate `substrate-atelet` release and the
+worker image before the substrate control plane. Atelet still ships inside
+`substrate` here (`atelet.enabled` defaults to true), so one sync rolls
+atelet and ate-api together. Afterward check
+`kubectl -n ate-system rollout status daemonset/atelet`,
+`kubectl -n kagent rollout status deployment/kagent-controller`, and
+`kubectl get workerpools,agents -n kagent`. Then ask `k8s-assistant` a
+question and confirm the controller image is `2026.12.2`.
+
+The 2026-12-26 automation could not open a TCP connection to the lab LAN
+(`172.16.10.59:30500`, `172.16.10.59:30443`, `172.16.10.173:8000`), so it
+did not confirm that the cluster or DGX Spark was up. The public UI
+`https://kagent.agentpwned.ai` answered HTTP 302 (Cloudflare Access). From
+the lab, check Agents Ready and send one `k8s-assistant` turn.
+
 ## Agent Substrate
 
 | Preference | Value |
 | --- | --- |
-| Charts | `oci://us-docker.pkg.dev/solo-public/enterprise-substrate-helm` 1.1.0-alpha2-c5e788ef |
-| Worker image | `us-docker.pkg.dev/solo-public/substrate-enterprise/ateworker-gvisor:v1.1.0-alpha2-c5e788ef` (renamed from `ateom-gvisor` in 0.6) |
+| Charts | `oci://us-docker.pkg.dev/solo-public/enterprise-substrate-helm` 1.1.0 |
+| Worker image | `us-docker.pkg.dev/solo-public/substrate-enterprise/ateworker-gvisor:1.1.0` (renamed from `ateom-gvisor` in 0.6) |
 | WorkerPools | `kagent-default` (chart), `kagent-high`, `kagent-medium`, `kagent-coding` (Argo) in namespace `kagent` |
 | ate-api | `dns:///api.ate-system.svc:443` |
 

@@ -18,7 +18,7 @@ spec:
     - name: gvisor
       configRef:
         name: gvisor-default
-  workerImage: us-docker.pkg.dev/solo-public/substrate-enterprise/ateworker-gvisor:v1.1.0-alpha2-c5e788ef
+  workerImage: us-docker.pkg.dev/solo-public/substrate-enterprise/ateworker-gvisor:1.1.0
   template:
     serviceAccountName: kagent-default
     priorityClassName: substrate-medium
