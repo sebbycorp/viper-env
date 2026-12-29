@@ -13,9 +13,9 @@ metadata:
 spec:
   project: default
   sources:
-    - repoURL: us-docker.pkg.dev/solo-public/kagent-enterprise-helm/charts
+    - repoURL: us-docker.pkg.dev/developers-369321/kagent-enterprise-public-nonprod/charts
       chart: kagent-enterprise
-      targetRevision: 2026.12.2
+      targetRevision: 2026.12.3-nightly-2026-12-29-edc5c801d
       helm:
         releaseName: kagent
         valueFiles:

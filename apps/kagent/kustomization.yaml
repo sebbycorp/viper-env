@@ -1,5 +1,5 @@
 # Synced by the omni-viper ApplicationSet into namespace kagent.
-# kagent Enterprise 2026.12.2 (api.kagent.dev/v1alpha3) on Agent Substrate
+# kagent Enterprise 2026.12.3-nightly-2026-12-29-edc5c801d (api.kagent.dev/v1alpha3) on Agent Substrate
 # Enterprise 1.1.0 (ate.dev/v1). Adds the default Harness plus high- and medium-priority tiers and
 # a Codex coding tier next to the Helm-owned kagent-default pool (low tier);
 # see docs/kagent-substrate.md.

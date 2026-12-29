@@ -18,18 +18,22 @@ apps/ (root Application omni-viper-root)
 
 ## Versions
 
-| Component | Chart (`us-docker.pkg.dev/solo-public/...`) | Version | Release → namespace | Values |
+| Component | Chart (`us-docker.pkg.dev/...`) | Version | Release → namespace | Values |
 | --- | --- | --- | --- | --- |
 | agentgateway CRDs | `enterprise-agentgateway/charts/enterprise-agentgateway-crds` | v2026.12.0 | `enterprise-agentgateway-crds` → `agentgateway-system` | — |
 | agentgateway control plane | `enterprise-agentgateway/charts/enterprise-agentgateway` | v2026.12.0 | `enterprise-agentgateway` → `agentgateway-system` | [enterprise-agentgateway.yaml](../values/enterprise-agentgateway.yaml) |
 | Solo Enterprise UI | `solo-enterprise-helm/charts/management` | 0.5.18 | `management` → `agentgateway-system` | [management.yaml](../values/management.yaml) |
-| kagent CRDs | `kagent-enterprise-helm/charts/kagent-enterprise-crds` | 2026.12.2 | `kagent-crds` → `kagent` | — |
-| kagent | `kagent-enterprise-helm/charts/kagent-enterprise` | 2026.12.2 | `kagent` → `kagent` | [kagent-enterprise.yaml](../values/kagent-enterprise.yaml) |
+| kagent CRDs | `developers-369321/kagent-enterprise-public-nonprod/charts/kagent-enterprise-crds` | 2026.12.3-nightly-2026-12-29-edc5c801d | `kagent-crds` → `kagent` | — |
+| kagent | `developers-369321/kagent-enterprise-public-nonprod/charts/kagent-enterprise` | 2026.12.3-nightly-2026-12-29-edc5c801d | `kagent` → `kagent` | [kagent-enterprise.yaml](../values/kagent-enterprise.yaml) |
 | Substrate CRDs / podcert / core | `enterprise-substrate-helm/substrate{-crds,-podcert,}` | 1.1.0 | `substrate*` → `ate-system` / `podcertificate-controller-system` | [substrate.yaml](../values/substrate.yaml) |
 
-kagent 2026.12.2 (2026-12-24) stays on `api.kagent.dev/v1alpha3` and moves
-Agent Substrate to 1.1.0. The gVisor worker image tag is now `1.1.0` (no `v`
-prefix). The in-place upgrade keeps Postgres data. See the upgrade note in
+kagent nightly `2026.12.3-nightly-2026-12-29-edc5c801d` (2026-12-29, `solo-main`
+`edc5c801d`) stays on `api.kagent.dev/v1alpha3` and still pairs with Agent
+Substrate 1.1.0. Charts and first-party images come from the nonprod
+registries (`kagent-enterprise-public-nonprod` and
+`solo-enterprise-public-nonprod`); anonymous pulls work. The gVisor worker
+image stays `ateworker-gvisor:1.1.0`. The in-place upgrade from 2026.12.2
+keeps Postgres data. See the upgrade note in
 [kagent-substrate.md](kagent-substrate.md). ApplicationSet `omni-viper-apps`
 enables automated sync for Application `kagent`, so the high, medium, and
 coding WorkerPools pick up the new image with the rest of the stack. A

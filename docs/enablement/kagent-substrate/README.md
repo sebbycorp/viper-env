@@ -2,7 +2,7 @@
 
 A quick (about 5–7 minute) live demo, plus the reference snippets behind it. Everything here
 was run on **omni-viper** on 2026-11-03 against kagent Enterprise 1.0.0-alpha12 and
-Agent Substrate 0.6. The cluster desired state is now kagent Enterprise **2026.12.2** and Agent Substrate
+Agent Substrate 0.6. The cluster desired state is now kagent Enterprise **2026.12.3-nightly-2026-12-29-edc5c801d** and Agent Substrate
 Enterprise **1.1.0** (API `api.kagent.dev/v1alpha3`, `ate.dev/v1`). The manifests and
 snippets were updated for that on 2026-11-24 and pass a server-side dry run, but the live demo
 has not been re-run end to end since the upgrade, so the timings below are from the first run.

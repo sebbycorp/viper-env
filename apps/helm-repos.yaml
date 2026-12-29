@@ -1,5 +1,6 @@
-# Argo CD repository entries for Solo's public OCI Helm registries.
-# No credentials: these are public pulls. Argo CD needs enableOCI for OCI charts.
+# Argo CD repository entries for Solo OCI Helm registries.
+# No credentials: these pulls are anonymous. Argo CD needs enableOCI for OCI charts.
+# kagent Enterprise tracks the nonprod nightly charts; the other Solo charts stay on solo-public.
 apiVersion: v1
 kind: Secret
 metadata:
@@ -13,7 +14,8 @@ stringData:
   name: solo-kagent-enterprise
   type: helm
   enableOCI: "true"
-  url: us-docker.pkg.dev/solo-public/kagent-enterprise-helm/charts
+  # Nightly / nonprod charts. Anonymous pulls work; prod stays on solo-public.
+  url: us-docker.pkg.dev/developers-369321/kagent-enterprise-public-nonprod/charts
 ---
 apiVersion: v1
 kind: Secret

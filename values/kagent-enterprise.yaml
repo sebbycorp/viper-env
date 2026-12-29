@@ -1,5 +1,7 @@
 # kagent Enterprise (release kagent-enterprise → ns kagent). Rendered by Argo CD
-# Application apps/kagent-enterprise.yaml. Only Secret *names* appear here:
+# Application apps/kagent-enterprise.yaml. Chart and first-party images come from
+# the nonprod nightly; this file does not override those registries.
+# Only Secret *names* appear here:
 #   enterprise-kagent-license  ← apps/agentic-platform/licenses.yaml (Vault secret/lab/viper/licenses)
 #   kagent-postgres-owner      ← apps/agentic-platform/postgres.yaml (Vault secret/lab/viper/postgres)
 #   kagent-postgres-readwrite  ← apps/agentic-platform/postgres.yaml (Vault secret/lab/viper/postgres)

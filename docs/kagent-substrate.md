@@ -15,8 +15,8 @@ manifest originals ([fortigate-agent-omni.md](fortigate-agent-omni.md)).
 | Node | `talos-cyv-ekb` @ `172.16.10.59` (moved from `172.16.10.178` on 2026-11-02) |
 | Versions | Talos **v1.13.10**, Kubernetes **v1.36.4** (upgrade 2026-09-16) |
 | Feature gates | `PodCertificateRequest` + `ClusterTrustBundle` (required for Agent Substrate) |
-| kagent | Solo Enterprise for kagent **2026.12.2** (2026-12-24; in-place from 2026.12.0) |
-| Agent Substrate | Substrate Enterprise **1.1.0** (paired with kagent 2026.12.2; was 1.1.0-alpha2-c5e788ef) |
+| kagent | Solo Enterprise for kagent **2026.12.3-nightly-2026-12-29-edc5c801d** (nonprod nightly of 2026-12-29; in-place from 2026.12.2) |
+| Agent Substrate | Substrate Enterprise **1.1.0** (paired with this kagent nightly; was 1.1.0-alpha2-c5e788ef) |
 | Argo CD | https://172.16.10.59:30443 and :30080 |
 | kagent UI (HTTPS, preferred) | https://viper.maniak.lab:30501/ |
 | kagent UI (HTTP, fallback) | http://172.16.10.59:30500 |
@@ -339,6 +339,31 @@ The 2026-12-26 automation could not open a TCP connection to the lab LAN
 did not confirm that the cluster or DGX Spark was up. The public UI
 `https://kagent.agentpwned.ai` answered HTTP 302 (Cloudflare Access). From
 the lab, check Agents Ready and send one `k8s-assistant` turn.
+
+### Upgrading kagent to the nightly (2026.12.2 → 2026.12.3-nightly-2026-12-29-edc5c801d, 2026-12-29)
+
+This lab tracks Solo Enterprise for kagent **nightlies**, not only GitHub
+releases. The latest successful nightly is
+**2026.12.3-nightly-2026-12-29-edc5c801d**, built from `solo-main`
+`edc5c801d` by [Enterprise Nightly Release run 52432393179](https://github.com/solo-io/enterprise-kagent/actions/runs/52432393179)
+(published 2026-12-29). The latest GitHub release is still **v2026.12.2**.
+
+Nightly charts live at
+`oci://us-docker.pkg.dev/developers-369321/kagent-enterprise-public-nonprod/charts`.
+The controller, harness, and sandbox-guest images use
+`us-docker.pkg.dev/developers-369321/kagent-enterprise-public-nonprod`.
+The UI image uses
+`us-docker.pkg.dev/developers-369321/solo-enterprise-public-nonprod`.
+Anonymous pulls of those nonprod artifacts succeed. Agent Substrate stays
+on the public **1.1.0** charts and `ateworker-gvisor:1.1.0`; this nightly
+still pins that Substrate line (`rds-iam-proxy:1.1.0`). CRD names are
+unchanged from 2026.12.2. `helm template` of the current values against
+the nightly charts succeeds. APIs stay `api.kagent.dev/v1alpha3`.
+
+Argo CD auto-sync rolls `kagent-crds` and `kagent-enterprise` onto the
+nightly. Substrate Applications stay on 1.1.0. After the merge, confirm
+the controller image tag is `2026.12.3-nightly-2026-12-29-edc5c801d`,
+Agents are Ready, and `k8s-assistant` answers one turn.
 
 ## Agent Substrate
 

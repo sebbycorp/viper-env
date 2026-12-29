@@ -22,7 +22,7 @@ ateApi:
       - spiffe://cluster.local/ns/kagent/sa/kagent-controller
       - system:serviceaccount:ate-system:ate-client
 # Substrate 1.x: the router listens on 443 with mTLS and admits only listed
-# client identities. kagent 2026.12.2 dials https://atenet-router.ate-system.svc:443.
+# client identities. kagent 2026.12.3-nightly dials https://atenet-router.ate-system.svc:443.
 atenetRouter:
   ingressAllowedSPIFFEIDs:
     - spiffe://cluster.local/ns/kagent/sa/kagent-controller
