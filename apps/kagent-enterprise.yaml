@@ -15,7 +15,7 @@ spec:
   sources:
     - repoURL: us-docker.pkg.dev/developers-369321/kagent-enterprise-public-nonprod/charts
       chart: kagent-enterprise
-      targetRevision: 2026.12.3-nightly-2026-12-29-edc5c801d
+      targetRevision: 2026.12.3-nightly-2026-12-30-d3b29f7ef
       helm:
         releaseName: kagent
         valueFiles:

@@ -15,7 +15,7 @@ manifest originals ([fortigate-agent-omni.md](fortigate-agent-omni.md)).
 | Node | `talos-cyv-ekb` @ `172.16.10.59` (moved from `172.16.10.178` on 2026-11-02) |
 | Versions | Talos **v1.13.10**, Kubernetes **v1.36.4** (upgrade 2026-09-16) |
 | Feature gates | `PodCertificateRequest` + `ClusterTrustBundle` (required for Agent Substrate) |
-| kagent | Solo Enterprise for kagent **2026.12.3-nightly-2026-12-29-edc5c801d** (nonprod nightly of 2026-12-29; in-place from 2026.12.2) |
+| kagent | Solo Enterprise for kagent **2026.12.3-nightly-2026-12-30-d3b29f7ef** (nonprod nightly of 2026-12-30; in-place from the 2026-12-29 nightly) |
 | Agent Substrate | Substrate Enterprise **1.1.0** (paired with this kagent nightly; was 1.1.0-alpha2-c5e788ef) |
 | Argo CD | https://172.16.10.59:30443 and :30080 |
 | kagent UI (HTTPS, preferred) | https://viper.maniak.lab:30501/ |
@@ -364,6 +364,25 @@ Argo CD auto-sync rolls `kagent-crds` and `kagent-enterprise` onto the
 nightly. Substrate Applications stay on 1.1.0. After the merge, confirm
 the controller image tag is `2026.12.3-nightly-2026-12-29-edc5c801d`,
 Agents are Ready, and `k8s-assistant` answers one turn.
+
+### Upgrading kagent nightly (2026.12.3-nightly-2026-12-29-edc5c801d → 2026.12.3-nightly-2026-12-30-d3b29f7ef, 2026-12-30)
+
+The latest successful nightly is
+**2026.12.3-nightly-2026-12-30-d3b29f7ef**, built from `solo-main`
+`d3b29f7ef` by [Enterprise Nightly Release run 52661023890](https://github.com/solo-io/enterprise-kagent/actions/runs/52661023890)
+(published 2026-12-30). The latest GitHub release is still **v2026.12.2**.
+The only source change since the 2026-12-29 nightly is a Makefile target
+that installs review skills; first-party images were rebuilt.
+
+Charts stay on the nonprod registry. Agent Substrate stays on **1.1.0**
+(`rds-iam-proxy:1.1.0`, `ateworker-gvisor:1.1.0`). CRD names are
+unchanged. `helm template` of the current values against the new charts
+succeeds. APIs stay `api.kagent.dev/v1alpha3`.
+
+Argo CD auto-sync rolls `kagent-crds` and `kagent-enterprise` onto the
+new nightly. After the merge, confirm the controller image tag is
+`2026.12.3-nightly-2026-12-30-d3b29f7ef`, Agents are Ready, and
+`k8s-assistant` answers one turn.
 
 ## Agent Substrate
 
