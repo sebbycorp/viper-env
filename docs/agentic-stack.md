@@ -23,12 +23,12 @@ apps/ (root Application omni-viper-root)
 | agentgateway CRDs | `enterprise-agentgateway/charts/enterprise-agentgateway-crds` | v2026.12.0 | `enterprise-agentgateway-crds` → `agentgateway-system` | — |
 | agentgateway control plane | `enterprise-agentgateway/charts/enterprise-agentgateway` | v2026.12.0 | `enterprise-agentgateway` → `agentgateway-system` | [enterprise-agentgateway.yaml](../values/enterprise-agentgateway.yaml) |
 | Solo Enterprise UI | `solo-enterprise-helm/charts/management` | 0.5.18 | `management` → `agentgateway-system` | [management.yaml](../values/management.yaml) |
-| kagent CRDs | `developers-369321/kagent-enterprise-public-nonprod/charts/kagent-enterprise-crds` | 2026.12.3-nightly-2026-12-30-d3b29f7ef | `kagent-crds` → `kagent` | — |
-| kagent | `developers-369321/kagent-enterprise-public-nonprod/charts/kagent-enterprise` | 2026.12.3-nightly-2026-12-30-d3b29f7ef | `kagent` → `kagent` | [kagent-enterprise.yaml](../values/kagent-enterprise.yaml) |
+| kagent CRDs | `developers-369321/kagent-enterprise-public-nonprod/charts/kagent-enterprise-crds` | 2026.12.3-nightly-2026-12-31-c9120a481 | `kagent-crds` → `kagent` | — |
+| kagent | `developers-369321/kagent-enterprise-public-nonprod/charts/kagent-enterprise` | 2026.12.3-nightly-2026-12-31-c9120a481 | `kagent` → `kagent` | [kagent-enterprise.yaml](../values/kagent-enterprise.yaml) |
 | Substrate CRDs / podcert / core | `enterprise-substrate-helm/substrate{-crds,-podcert,}` | 1.1.0 | `substrate*` → `ate-system` / `podcertificate-controller-system` | [substrate.yaml](../values/substrate.yaml) |
 
-kagent nightly `2026.12.3-nightly-2026-12-30-d3b29f7ef` (2026-12-30, `solo-main`
-`d3b29f7ef`) stays on `api.kagent.dev/v1alpha3` and still pairs with Agent
+kagent nightly `2026.12.3-nightly-2026-12-31-c9120a481` (2026-12-31, `solo-main`
+`c9120a481`) stays on `api.kagent.dev/v1alpha3` and still pairs with Agent
 Substrate 1.1.0. Charts and first-party images come from the nonprod
 registries (`kagent-enterprise-public-nonprod` and
 `solo-enterprise-public-nonprod`); anonymous pulls work. The gVisor worker
