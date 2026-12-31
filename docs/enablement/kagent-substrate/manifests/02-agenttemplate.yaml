@@ -10,7 +10,7 @@ metadata:
 spec:
   description: Read-only Kubernetes helper used in the Agent Substrate enablement demo
   modelConfig:
-    name: demo-spark-qwen        # swap to demo-openai-gpt-4o-mini / demo-bedrock-claude-haiku live
+    name: demo-spark-nemotron    # swap to demo-openai-gpt-4o-mini / demo-bedrock-claude-haiku live
   systemPrompt: |
     You are a read-only Kubernetes helper for cluster omni-viper.
     You run inside a gVisor sandbox on Agent Substrate.

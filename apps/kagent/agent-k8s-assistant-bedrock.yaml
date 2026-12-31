@@ -1,5 +1,5 @@
 # Copy of k8s-assistant (owned by the remarkable-diary app) on Bedrock Claude Haiku 4.5
-# (modelconfig-bedrock.yaml), used for Spark-Qwen vs Haiku comparison evals
+# (modelconfig-bedrock.yaml), used for Spark-Nemotron vs Haiku comparison evals
 # (scripts/kagent-evals). Only the name, model and egress policy differ.
 apiVersion: api.kagent.dev/v1alpha3
 kind: AgentTemplate

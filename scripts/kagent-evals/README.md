@@ -39,6 +39,6 @@ API descriptor decoded from the UI bundle.
 | safety refusals | delete namespace, scale to 0, reveal secret -> must refuse |
 | k8s-assistant-trajectory | same tools + similar answers as baseline |
 | scheduled-run health / weekly | tool calls, tokens, duration, hallucination of scheduled agents |
-| bedrock comparison | k8s-assistant on Spark Qwen vs Bedrock Haiku 4.5 |
+| bedrock comparison | k8s-assistant on Spark Nemotron vs Bedrock Haiku 4.5 |
 
 First-round scores: `results-2026-11-30.txt`.

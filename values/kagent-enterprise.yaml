@@ -77,8 +77,8 @@ substrateWorkerPool:
   workerImage: us-docker.pkg.dev/solo-public/substrate-enterprise/ateworker-gvisor:1.1.0
 # --- Default model: OpenAI gpt-5.4 via the in-cluster agentgateway ---
 # The gateway injects the real OpenAI key from openai-secret, so the API
-# key here is the same placeholder Spark uses. Spark Qwen stays on
-# Service kagent/dgx-spark (qwen3.8-flash-next).
+# key here is the same placeholder Spark uses. Spark Nemotron stays on
+# Service kagent/dgx-spark (nemotron-3.5-super-vl).
 providers:
   default: openAI
   openAI:

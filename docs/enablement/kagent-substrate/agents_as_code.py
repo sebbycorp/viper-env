@@ -26,7 +26,7 @@ LABELS = {"demo": "substrate-enablement", "created-by": "agents-as-code"}
 
 # name suffix -> ModelConfig (created by manifests/01-models.yaml)
 MODELS = {
-    "spark": "demo-spark-qwen",
+    "spark": "demo-spark-nemotron",
     "openai": "demo-openai-gpt-4o-mini",
     "claude": "demo-bedrock-claude-haiku",
 }
