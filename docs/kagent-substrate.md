@@ -276,13 +276,13 @@ suspend after 5 minutes without work (`config.runtimeDefaults.idleTimeout`,
 default 300s) and may drain an in-flight turn for up to 20 minutes.
 agentevals 0.16.2 is generally available; `agentevals.enabled` stays true.
 That upgrade left the default on Spark Qwen. The chart default is now
-OpenAI `gpt-5.4` via the agentgateway (`apiFormat: responses`). Spark Qwen
-(`qwen3.8-flash-next` via `dgx-spark.kagent.svc:8000`) remains available.
+OpenAI `gpt-5.4` via the agentgateway (`apiFormat: responses`). Spark
+Nemotron (`nemotron-3.5-super-vl` via `dgx-spark.kagent.svc:8000`) remains available.
 
 The 2026-12-10 automation could not open a TCP connection to the lab LAN
 (`172.16.10.173:8000`, `172.16.10.59:30500`), so it did not confirm that DGX
 Spark or the cluster was up. From the lab, `curl -s http://172.16.10.173:8000/v1/models`
-should list `qwen3.8-flash-next`.
+should list `nemotron-3.5-super-vl`.
 
 ### Upgrading kagent and Substrate (2026.12.0 / 1.1.0-alpha2 → 2026.12.2 / 1.1.0, 2026-12-26)
 
@@ -459,9 +459,10 @@ as Chat Completions. `default-model-config` uses that same URL and
 | `default-model-config` | OpenAI `gpt-5.4` (chart `providers.openAI`) | agentgateway `http://agentgateway-proxy.agentgateway-system.svc.cluster.local:8080/openai/v1`, `apiFormat: responses`. Gateway injects the real key from `openai-secret`; placeholder Secret `kagent-spark-openai` |
 | `codex-gpt-5-4` | OpenAI `gpt-5.4` via agentgateway | Same gateway path. Gateway injects the real OpenAI key (Vault `secret/lab/oss-gateways/openai` or `secret/lab/openai`) |
 
-Spark Qwen remains available on Service `kagent/dgx-spark`
-(`http://172.16.10.173:8000/v1`, served model `qwen3.8-flash-next` =
-`Mia-AiLab/Qwen3.8-Flash-Next-NVFP4`) and the agentgateway `/spark` route.
+Spark Nemotron remains available on Service `kagent/dgx-spark`
+(`http://172.16.10.173:8000/v1`, served model `nemotron-3.5-super-vl` =
+`nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4`, context 1048576)
+and the agentgateway `/spark` route.
 
 Wire keys with ExternalSecret → Kubernetes Secret. Do not paste key
 values into this repo. Example Vault *path* (not a value):

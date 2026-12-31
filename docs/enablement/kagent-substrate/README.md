@@ -103,7 +103,7 @@ if the HTTPS hostname doesn't resolve on the presenting laptop.
 | Step | On screen | Say | Expected | Time |
 | --- | --- | --- | --- | --- |
 | 0 | `kubectl get workerpools` + Harness `demo` spec | "The platform team pre-stages tiers: a WorkerPool of sandboxed gVisor workers and a Harness that picks the runtime image and the pool." | 4 pools Ready (`kagent-coding/default/demo/high`) | 30s |
-| 1 | ModelConfigs table (name, model, baseUrl) | "Same API for all three. Spark is called directly. OpenAI and Bedrock go through agentgateway, which holds the real keys and meters every call." | `demo-spark-qwen`, `demo-openai-gpt-4o-mini`, `demo-bedrock-claude-haiku` | 1 min |
+| 1 | ModelConfigs table (name, model, baseUrl) | "Same API for all three. Spark is called directly. OpenAI and Bedrock go through agentgateway, which holds the real keys and meters every call." | `demo-spark-nemotron`, `demo-openai-gpt-4o-mini`, `demo-bedrock-claude-haiku` | 1 min |
 | 2 | `02-agenttemplate.yaml` + `04-agent.yaml`, apply | "The template is the behaviour: prompt, model and an allow-list of MCP tools. The Agent pairs it with a harness. Substrate boots it once and takes a golden snapshot." | `agent/demo-k8s-helper Ready - golden snapshot … after ~12-15s`, 5 conditions `True` | 1 min |
 | 3 | kagent UI → `demo-k8s-helper` → New chat | "Each chat forks the snapshot into its own sandbox. The tool call runs inside it." Ask: *How many pods are running in ate-system?* | A `k8s_get_resources` call, then a table of ate-system pods | 1-2 min |
 | 4 | In that chat: snapshot button next to Send ("Take a snapshot") → rename the snapshot `ate-system-baseline` → **Fork** | "A snapshot is a saved turn boundary: the sandbox runtime goes to S3 (rustfs), not just the chat text. Fork it to branch the conversation." Ask the fork *What did I ask before and what did you find?* | The fork is a new chat id and answers from the restored state; the snapshot appears on the Snapshots page | 1 min |
@@ -129,7 +129,7 @@ Extras (if there's time): **A**: `05-agent-inline.yaml` puts an Agent with an in
 
 - **Chat is UI-only in this demo.** kagent Enterprise serves chat through the UI's `/a2a` proxy (controller port 8085
   with auto-auth). The `kagent invoke` CLI (OSS 0.10.x) and plain curl to the controller don't work against it.
-- **The Spark/Qwen agent may refuse to name its model** ("I can't share details about the underlying model").
+- **The Spark/Nemotron agent may refuse to name its model** ("I can't share details about the underlying model").
   Show the model in the chat's *Conversation details* panel instead.
 - **Some snippets below weren't run in the demo.** Native providers, skills, sub-agents, compaction and memory are
   checked only against `kubectl explain` on alpha12, not re-checked on 2026.11.2.
@@ -148,10 +148,10 @@ On this cluster every model speaks the OpenAI Chat Completions API to kagent
 ```yaml
 apiVersion: api.kagent.dev/v1alpha3
 kind: ModelConfig
-metadata: {name: demo-spark-qwen, namespace: kagent}
+metadata: {name: demo-spark-nemotron, namespace: kagent}
 spec:
   provider: OpenAI
-  model: qwen3.8-flash-next
+  model: nemotron-3.5-super-vl
   stream: true
   apiKeySecret: kagent-spark-openai      # vLLM ignores it; kagent requires a Secret
   apiKeySecretKey: OPENAI_API_KEY
@@ -225,7 +225,7 @@ kind: AgentTemplate
 metadata: {name: demo-k8s-helper, namespace: kagent}
 spec:
   description: Read-only Kubernetes helper
-  modelConfig: {name: demo-spark-qwen}
+  modelConfig: {name: demo-spark-nemotron}
   systemPrompt: |
     You are a read-only Kubernetes helper. Always call a tool instead of guessing...
   tools:
@@ -285,8 +285,8 @@ The `kagent` runtime also takes context compaction and long-term memory (fields 
 
 ```yaml
   kagent:
-    compaction: {tokenThreshold: 60000, summarizer: {modelConfigRef: {name: demo-spark-qwen}}}
-    memory: {modelConfigRef: {name: demo-spark-qwen}, ttlDays: 30}
+    compaction: {tokenThreshold: 60000, summarizer: {modelConfigRef: {name: demo-spark-nemotron}}}
+    memory: {modelConfigRef: {name: demo-spark-nemotron}, ttlDays: 30}
 ```
 
 > **Gotchas:**

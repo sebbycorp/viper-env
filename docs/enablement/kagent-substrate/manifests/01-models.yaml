@@ -13,12 +13,12 @@
 apiVersion: api.kagent.dev/v1alpha3
 kind: ModelConfig
 metadata:
-  name: demo-spark-qwen
+  name: demo-spark-nemotron
   namespace: kagent
   labels: {demo: substrate-enablement}
 spec:
   provider: OpenAI
-  model: qwen3.8-flash-next
+  model: nemotron-3.5-super-vl
   stream: true
   # vLLM ignores the key, but kagent wants a Secret; this one holds a placeholder.
   apiKeySecret: kagent-spark-openai

@@ -121,7 +121,7 @@ spec:
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayModel
 metadata:
-  name: qwen3.8-flash-next
+  name: nemotron-3.5-super-vl
   namespace: agentgateway-system
 spec:
   parentRefs:
@@ -129,7 +129,7 @@ spec:
       kind: HTTPRoute
       name: llm-models
   match:
-    model: qwen3.8-flash-next
+    model: nemotron-3.5-super-vl
   provider: OpenAI
   baseURL: http://dgx-spark.kagent.svc.cluster.local:8000/v1
 ---

@@ -322,7 +322,7 @@ spec:
   snip:`kind: ModelConfig
 spec:
   provider: OpenAI
-  model: qwen3.8-flash-next
+  model: nemotron-3.5-super-vl
   stream: true
   apiKeySecret: kagent-spark-openai
   apiKeySecretKey: OPENAI_API_KEY
@@ -436,7 +436,7 @@ const N=[
  {id:'mcp-gh',k:'RemoteMCPServer',x:C.D,y:R(5.3),n:'github-mcp',s:'29 tools · repos,pull_requests',f:{URL:'https://api.githubcopilot.com/mcp/',Toolsets:'X-MCP-Toolsets: repos,pull_requests',Auth:'headersFrom Secret github-agent-summary ← ExternalSecret ← Vault secret/lab/github',Accepted:'True · 29 tools discovered'}},
  {id:'mcp-a',k:'RemoteMCPServer',x:C.D,y:R(6.3),n:'kagent-api',s:'controller MCP · not accepted',f:{URL:'http://kagent-controller.kagent.svc.cluster.local:8083/mcp',Accepted:'False'}},
  // Upstreams
- {id:'u-spark',k:'Upstream',x:C.E,y:R(0),n:'DGX Spark · vLLM',s:'172.16.10.173:8000',f:{Service:'kagent/dgx-spark (selectorless + EndpointSlice)',Model:'Mia-AiLab/Qwen3.8-Flash-Next-NVFP4',Context:'262k tokens'},b:'Self-hosted Qwen on dgx-spark. Still available, including agentgateway /spark. The kagent default is gpt-5.4 through the OpenAI gateway.'},
+ {id:'u-spark',k:'Upstream',x:C.E,y:R(0),n:'DGX Spark · vLLM',s:'172.16.10.173:8000',f:{Service:'kagent/dgx-spark (selectorless + EndpointSlice)',Model:'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4',Served:'nemotron-3.5-super-vl',Context:'1048576 tokens'},b:'Self-hosted Nemotron on dgx-spark. Still available, including agentgateway /spark. The kagent default is gpt-5.4 through the OpenAI gateway.'},
  {id:'u-agw',k:'Upstream',x:C.E,y:R(1),n:'agentgateway-proxy',s:':30800 · /openai, /spark',f:{Route:'/openai → AgentgatewayBackend openai',Key:'openai-secret (injected by gateway)',Routes:'/v1/responses → Responses, * → Completions'},b:'Solo Enterprise agentgateway. Holds the provider key, meters tokens and cost, and traces every call.'},
  {id:'u-bed',k:'Upstream',x:C.E,y:R(2),n:'bedrock-proxy',s:':30801 · /claude-haiku-4-5',f:{Route:'/claude-haiku-4-5 (model pinned)',Key:'bedrock-secret (ExternalSecret)'},b:'Second gateway for Bedrock. Translates Chat Completions to Bedrock.'},
  {id:'u-tools',k:'Upstream',x:C.E,y:R(3.3),n:'kagent-tools',s:'tools:0.3.1',f:{Image:'ghcr.io/kagent-dev/kagent/tools:0.3.1'},b:'Built-in MCP tool server (Kubernetes, Helm, Istio, …).'},

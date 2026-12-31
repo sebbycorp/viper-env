@@ -126,7 +126,7 @@ The Solo UI Models page lists `agentgateway.dev/v1alpha1` `AgentgatewayModel`
 (`agentgatewaymodels`). The k8sobjects collector stores those objects, and
 `ListAgentgatewayModels` reads them back. `AgentgatewayBackend` routes do not
 appear there. The lab models (gpt-4.1, o3, gpt-5.4, gpt-5.5, gpt-4o-mini,
-qwen3.8-flash-next, Bedrock Haiku) are `AgentgatewayModel` resources on
+nemotron-3.5-super-vl, Bedrock Haiku) are `AgentgatewayModel` resources on
 `HTTPRoute` `llm-models` (`/llm`), in
 [agentgateway-models.yaml](../apps/agentgateway-system/agentgateway-models.yaml).
 Clients call `http://172.16.10.59:30800/llm/v1` and name the model in the body.
