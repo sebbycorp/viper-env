@@ -15,7 +15,7 @@ manifest originals ([fortigate-agent-omni.md](fortigate-agent-omni.md)).
 | Node | `talos-cyv-ekb` @ `172.16.10.59` (moved from `172.16.10.178` on 2026-11-02) |
 | Versions | Talos **v1.13.10**, Kubernetes **v1.36.4** (upgrade 2026-09-16) |
 | Feature gates | `PodCertificateRequest` + `ClusterTrustBundle` (required for Agent Substrate) |
-| kagent | Solo Enterprise for kagent **2026.12.3-nightly-2026-12-31-c9120a481** (nonprod nightly of 2026-12-31; in-place from the 2026-12-30 nightly) |
+| kagent | Solo Enterprise for kagent **2027.1.0-nightly-2027-01-01-654a22c5a** (nonprod nightly of 2027-01-01; in-place from the 2026-12-31 nightly) |
 | Agent Substrate | Substrate Enterprise **1.1.0** (paired with this kagent nightly; was 1.1.0-alpha2-c5e788ef) |
 | Argo CD | https://172.16.10.59:30443 and :30080 |
 | kagent UI (HTTPS, preferred) | https://viper.maniak.lab:30501/ |
@@ -403,6 +403,31 @@ succeeds. APIs stay `api.kagent.dev/v1alpha3`.
 Argo CD auto-sync rolls `kagent-crds` and `kagent-enterprise` onto the
 new nightly. After the merge, confirm the controller image tag is
 `2026.12.3-nightly-2026-12-31-c9120a481`, Agents are Ready, and
+`k8s-assistant` answers one turn.
+
+### Upgrading kagent nightly (2026.12.3-nightly-2026-12-31-c9120a481 → 2027.1.0-nightly-2027-01-01-654a22c5a, 2027-01-01)
+
+The latest successful nightly is
+**2027.1.0-nightly-2027-01-01-654a22c5a**, built from `solo-main`
+`654a22c5a` by [Enterprise Nightly Release run 53074336108](https://github.com/solo-io/enterprise-kagent/actions/runs/53074336108)
+(published 2027-01-01). The latest GitHub release is still **v2026.12.2**.
+January starts the next calver line, so the nightly tag moved from
+`2026.12.3-nightly-…` to `2027.1.0-nightly-…`. Since the 2026-12-31 nightly
+the source changes include an upstream kagent sync, CVE dependency bumps,
+OpenAI `reasoningEffort: max`, controller log bridging, checkpoint cleanup
+interval, Postgres TLS client-certificate handling, and UI conversation
+extensions. First-party images were rebuilt; the chart default sandbox-guest
+digest moved with that rebuild. Bundled kagent-tools moved from 0.3.2 to 0.3.3.
+
+Charts stay on the nonprod registry. Agent Substrate stays on **1.1.0**
+(`rds-iam-proxy:1.1.0`, `ateworker-gvisor:1.1.0`). CRD names are
+unchanged; ModelConfig and EnterpriseModelConfig now accept
+`reasoningEffort: max`. `helm template` of the current values against the
+new charts succeeds. APIs stay `api.kagent.dev/v1alpha3`.
+
+Argo CD auto-sync rolls `kagent-crds` and `kagent-enterprise` onto the
+new nightly. After the merge, confirm the controller image tag is
+`2027.1.0-nightly-2027-01-01-654a22c5a`, Agents are Ready, and
 `k8s-assistant` answers one turn.
 
 ## Agent Substrate
